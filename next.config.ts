@@ -15,6 +15,12 @@ const nextConfig: NextConfig = {
   experimental: {
     serverActions: { bodySizeLimit: "6mb" },
   },
+  async redirects() {
+    return [
+      { source: "/araclar", destination: "/araclar/resim-kucultme", permanent: false },
+      { source: "/tools/image-optimizer", destination: "/araclar/resim-kucultme", permanent: true },
+    ];
+  },
   async headers() {
     return [
       { source: "/:path*", headers: securityHeaders },

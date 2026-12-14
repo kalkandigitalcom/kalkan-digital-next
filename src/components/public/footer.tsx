@@ -43,6 +43,7 @@ export function SiteFooter({ contact }: { contact: PublicContact }) {
           <h2 className="font-display text-sm font-bold text-white">Kurumsal</h2>
           <ul className="mt-4 space-y-2.5 text-sm">
             <li><Link className="hover:text-white" href="/projeler">Projeler</Link></li>
+            <li><Link className="hover:text-white" href="/araclar/resim-kucultme">Ücretsiz resim küçültme</Link></li>
             <li><Link className="hover:text-white" href="/#surec">Çalışma süreci</Link></li>
             <li><Link className="hover:text-white" href="/iletisim">İletişim ve teklif</Link></li>
             <li><Link className="hover:text-white" href="/kvkk">KVKK aydınlatma metni</Link></li>
