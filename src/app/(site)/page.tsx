@@ -41,6 +41,7 @@ import { PortfolioMarquee } from "@/components/public/home/portfolio-marquee";
 import { TrustCards } from "@/components/public/home/trust-cards";
 import { ExperienceBand } from "@/components/public/home/experience-band";
 import { yearOf, todayIso } from "@/lib/dates";
+import { products } from "@/lib/products";
 
 export const dynamic = "force-dynamic";
 
@@ -180,6 +181,59 @@ export default async function HomePage() {
 
           {/* 3. Trust cards */}
           <TrustCards years={years} foundedYear={site.foundedYear} />
+        </div>
+      </section>
+
+      {/* 3b. Our own products (each lives on its own domain) */}
+      <section id="urunler" className="scroll-mt-24 pb-20 sm:pb-28">
+        <div className="container-page">
+          <SectionHeading eyebrow="Ürünlerimiz" title="Kendi geliştirdiğimiz ürünler" text="Müşterilerimize yaptığımız işlerin yanında kendi markalarımızı da geliştiriyoruz. Her ürün kendi sitesinde, Kalkan Digital altyapısıyla çalışır." />
+          <div data-reveal-group="scale" className="mt-12 grid gap-5 lg:grid-cols-2">
+            {products.map((p) => {
+              const dark = p.slug === "kolayqr";
+              const live = p.status === "live";
+              const body = (
+                <>
+                  <div className="flex items-start justify-between gap-4">
+                    {/* eslint-disable-next-line @next/next/no-img-element -- static brand SVG */}
+                    <img src={dark ? p.logo.onDark : p.logo.onLight} alt={p.name} width={651} height={184} className="-ml-3 -mt-2 h-14 w-auto sm:h-16" />
+                    <span className={`shrink-0 rounded-full px-3 py-1 text-xs font-bold ${live ? (dark ? "bg-[#22C55E]/15 text-[#4ADE80]" : "bg-emerald-50 text-emerald-700") : dark ? "bg-white/10 text-white" : "bg-white text-[#2B47E8]"}`}>
+                      {live ? "Yayında" : "Yakında"}
+                    </span>
+                  </div>
+                  <p className={`mt-6 font-display text-xl font-extrabold tracking-tight sm:text-2xl ${dark ? "text-white" : "text-navy-900"}`}>{p.tagline}</p>
+                  <p className={`mt-4 max-w-lg leading-relaxed ${dark ? "text-[#B9BCC4]" : "text-navy-600"}`}>{p.description}</p>
+                  <ul className="mt-7 flex flex-wrap gap-2">
+                    {p.features.map((f) => (
+                      <li key={f} className={`rounded-full px-3 py-1 text-xs font-semibold ${dark ? "border border-white/15 text-white/85" : "border border-[#D5DBFF] bg-white text-navy-700"}`}>{f}</li>
+                    ))}
+                  </ul>
+                  <span className="mt-auto flex flex-wrap items-center gap-3 pt-10">
+                    {live ? (
+                      <span className={`inline-flex items-center gap-2 text-sm font-bold ${dark ? "text-[#4ADE80]" : "text-[#2B47E8]"}`}>
+                        {p.domain} <ArrowUpRight className="size-4 transition-transform duration-300 group-hover:-translate-y-0.5 group-hover:translate-x-0.5" aria-hidden />
+                      </span>
+                    ) : (
+                      <span className={`text-sm font-bold ${dark ? "text-white/70" : "text-[#2B47E8]"}`}>Çok yakında · {p.domain}</span>
+                    )}
+                    {p.highlight ? <span className="rounded-lg bg-[#22C55E] px-2.5 py-1 text-xs font-bold text-[#0E0E10]">{p.highlight}</span> : null}
+                  </span>
+                </>
+              );
+              const cls = `group relative flex flex-col overflow-hidden rounded-3xl p-8 outline-none transition-[translate,box-shadow] duration-500 sm:p-10 ${
+                dark ? "bg-[#0E0E10] text-white" : "border border-[#D5DBFF] bg-[#F3F5FF] text-navy-900"
+              } ${live ? "hover:-translate-y-1 focus-visible:ring-2 focus-visible:ring-brand-500 focus-visible:ring-offset-2 " + (dark ? "hover:shadow-[0_30px_60px_-30px_rgba(14,14,16,0.85)]" : "hover:shadow-[0_30px_60px_-30px_rgba(43,71,232,0.45)]") : ""}`;
+              return live ? (
+                <a key={p.slug} href={p.url} target="_blank" rel="noopener" className={cls} aria-label={`${p.name}: ${p.domain} (yeni sekmede açılır)`}>
+                  {body}
+                </a>
+              ) : (
+                <div key={p.slug} className={cls}>
+                  {body}
+                </div>
+              );
+            })}
+          </div>
         </div>
       </section>
 
